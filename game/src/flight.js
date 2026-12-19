@@ -212,8 +212,8 @@ export function stepFlight(state, input, dt) {
 
   state.stallWarning = state.speed < PLANE.stallSpeed + 9;
   const lift = clamp((state.speed - PLANE.stallSpeed * (state.flaps ? 0.8 : 1)) / 55, -1, 1);
-  state.verticalSpeed = Math.sin(state.pitch) * state.speed * 2.1 * Math.max(lift, 0)
-    - (lift < 0 ? -lift * 320 : 0) - (state.throttle < 0.12 ? 26 : 0);
+  state.verticalSpeed = Math.sin(state.pitch) * state.speed * 2.4 * Math.max(lift, 0)
+    - (lift < 0 ? -lift * 165 : 0) - (state.throttle < 0.12 ? 26 : 0);
 
   // Wind: a steady push plus gusts on the storm sortie.
   state.gustPhase += dt;
@@ -223,7 +223,7 @@ export function stepFlight(state, input, dt) {
   const forward = state.speed * 0.58;
   state.x += (Math.sin(state.heading) * forward + windX * 0.24) * dt;
   state.z += (-Math.cos(state.heading) * forward) * dt;
-  state.y = clamp(state.y + state.verticalSpeed * dt * 0.62, 0, PLANE.maxAltitude);
+  state.y = clamp(state.y + state.verticalSpeed * dt * 0.95, 0, PLANE.maxAltitude);
   if (state.y >= PLANE.maxAltitude) state.pitch = Math.min(state.pitch, 0);
 
   // Fuel and wear.
