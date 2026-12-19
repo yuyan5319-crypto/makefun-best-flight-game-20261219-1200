@@ -14,6 +14,18 @@ import { buildDossier } from './vendor/makefun-game.ts';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Pre-flight: fail loudly here rather than hand in a broken entry —
+// the game page must exist and the maker must have left 3–4 screenshots.
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  throw new Error('Skyward Post: game/index.html is missing');
+}
+const shots = existsSync(join(here, 'screenshots'))
+  ? readdirSync(join(here, 'screenshots')).filter((n) => /\.(png|jpe?g)$/i.test(n))
+  : [];
+if (shots.length < 3 || shots.length > 4) {
+  throw new Error(`Skyward Post: expected 3-4 screenshots, found ${shots.length}`);
+}
+
 mkdirSync(out, { recursive: true });
 for (const entry of readdirSync(out)) {
   rmSync(join(out, entry), { recursive: true, force: true });
